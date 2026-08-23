@@ -203,26 +203,6 @@ const products = [
     image:
       "https://media-ik.croma.com/Croma%20Assets/Computers%20Peripherals/Computer%20Accessories%20and%20Tablets%20Accessories/Images/193936_sexzl9.png?tr=w-640",
   },
-  {
-    id: 20,
-    name: "Amazon Kindle Paperwhite",
-    price: 19999,
-    brand: "Amazon",
-    rating: 4.6,
-    discount: "15% OFF",
-    image:
-      "https://media-ik.croma.com/Croma%20Assets/Computers%20Peripherals/Computer%20Accessories%20and%20Tablets%20Accessories/Images/193936_sexzl9.png?tr=w-640",
-  },
-  {
-    id: 20,
-    name: "Amazon Kindle Paperwhite",
-    price: 19999,
-    brand: "Amazon",
-    rating: 4.6,
-    discount: "15% OFF",
-    image:
-      "https://media-ik.croma.com/Croma%20Assets/Computers%20Peripherals/Computer%20Accessories%20and%20Tablets%20Accessories/Images/193936_sexzl9.png?tr=w-640",
-  },
 ];
 
 export default products;
