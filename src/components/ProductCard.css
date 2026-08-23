@@ -1,0 +1,534 @@
+/* ========================================
+   🛒 PRODUCT CARD - Premium Purple Theme
+   ======================================== */
+
+.product-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e9e5f5;
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hover Glow Effect */
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(124, 58, 237, 0.1) 0%,
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #d8ccf5;
+
+  box-shadow:
+    0 20px 50px rgba(67, 42, 130, 0.12),
+    0 0 40px rgba(124, 58, 237, 0.08);
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+/* ========================================
+   🏷️ Discount Badge
+   ======================================== */
+
+.discount-badge {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+
+  color: #ffffff;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+
+  z-index: 2;
+
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+/* ========================================
+   ❤️ Wishlist Button
+   ======================================== */
+
+.wishlisted {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e9e5f5;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.wishlisted:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.wishlisted svg {
+  display: block;
+}
+
+.wishlisted.active {
+  background: rgba(255, 230, 230, 0.9);
+  border-color: #fca5a5;
+  color: #ef4444;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.25);
+  animation: heartPop 0.3s ease;
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   🖼️ Image Container
+   ======================================== */
+
+.image-container {
+  background: linear-gradient(180deg, #faf9ff 0%, #f4f1fb 100%);
+
+  border-radius: 16px;
+
+  padding: 32px;
+
+  margin-bottom: 20px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 200px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* Subtle Grid Pattern */
+
+.image-container::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgba(124, 58, 237, 0.04) 1px,
+      transparent 1px
+    );
+
+  background-size: 20px 20px;
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .image-container::before {
+  opacity: 1;
+}
+
+/* Product Image */
+
+.product-image {
+  width: 100%;
+
+  height: 190px;
+
+  object-fit: contain;
+
+  transition: transform 0.4s ease;
+
+  position: relative;
+
+  z-index: 100;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+/* ========================================
+   📦 Card Content
+   ======================================== */
+
+.card-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+/* ========================================
+   🏷️ Product Name
+   ======================================== */
+
+.product-name {
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  line-height: 1.45;
+
+  color: #242029;
+
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+
+  line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+
+  min-height: 46px;
+
+  transition: color 0.3s ease;
+}
+
+.product-card:hover .product-name {
+  color: #6d28d9;
+}
+
+/* ========================================
+   ⭐ Rating
+   ======================================== */
+
+.rating {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.stars {
+  color: #f59e0b;
+
+  font-size: 0.8rem;
+
+  letter-spacing: 2px;
+}
+
+.rating-value {
+  font-size: 0.85rem;
+
+  color: #6b6475;
+
+  font-weight: 500;
+}
+
+/* ========================================
+   🏆 Bestseller
+   ======================================== */
+
+.bestseller-tag {
+  background: rgba(22, 163, 74, 0.1);
+
+  color: #16a34a;
+
+  padding: 5px 10px;
+
+  border-radius: 6px;
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+
+  text-transform: uppercase;
+}
+
+/* ========================================
+   💰 Price Row
+   ======================================== */
+
+.price-row {
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 10px;
+
+  margin-top: 6px;
+}
+
+.price {
+  font-size: 1.5rem;
+
+  font-weight: 700;
+
+  color: #1f172a;
+
+  letter-spacing: -0.02em;
+}
+
+.original-price {
+  font-size: 0.9rem;
+
+  color: #a09aaa;
+
+  text-decoration: line-through;
+}
+
+/* ========================================
+   🛍️ Add Button
+   ======================================== */
+
+.add-btn {
+  width: 100%;
+
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+
+  color: #ffffff;
+
+  border: none;
+
+  padding: 14px 20px;
+
+  border-radius: 12px;
+
+  font-size: 0.9rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  margin-top: 8px;
+
+  transition: all 0.25s ease;
+
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Button Shine */
+
+.add-btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+
+  transition: left 0.4s ease;
+}
+
+.add-btn:hover {
+  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+}
+
+.add-btn:hover::before {
+  left: 100%;
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   📱 Responsive
+   ======================================== */
+
+@media (max-width: 768px) {
+  .product-card {
+    padding: 20px;
+  }
+
+  .image-container {
+    padding: 24px;
+
+    min-height: 180px;
+  }
+
+  .product-image {
+    height: 130px;
+  }
+
+  .price {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .discount-badge {
+    top: 16px;
+
+    left: 16px;
+
+    padding: 6px 12px;
+
+    font-size: 0.65rem;
+  }
+}
+
+/* ========================================
+   🌑 DARK MODE - Product Card
+   ======================================== */
+
+.dark-mode .product-card {
+  background: #1e1632;
+  border-color: #2d2445;
+}
+
+.dark-mode .product-card::before {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(167, 139, 250, 0.12) 0%,
+    transparent 70%
+  );
+}
+
+.dark-mode .product-card:hover {
+  border-color: #3d2d6b;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(139, 92, 246, 0.12);
+}
+
+.dark-mode .image-container {
+  background: linear-gradient(180deg, #1a1228 0%, #15102a 100%);
+}
+
+.dark-mode .image-container::before {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgba(139, 92, 246, 0.06) 1px,
+      transparent 1px
+    );
+}
+
+.dark-mode .product-name {
+  color: #f0ecf7;
+}
+
+.dark-mode .product-card:hover .product-name {
+  color: #c4b5fd;
+}
+
+.dark-mode .rating-value {
+  color: #a8a0b8;
+}
+
+.dark-mode .price {
+  color: #f0ecf7;
+}
+
+.dark-mode .original-price {
+  color: #7a7290;
+}
+
+.dark-mode .add-btn {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.dark-mode .add-btn:hover {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+
+.dark-mode .wishlisted {
+  background: rgba(30, 22, 50, 0.85);
+  border-color: #2d2445;
+}
+
+.dark-mode .wishlisted:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .wishlisted.active {
+  background: rgba(80, 20, 30, 0.6);
+  border-color: #b91c1c;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+}
+
+.dark-mode .discount-badge {
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+}
